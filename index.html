@@ -38,7 +38,7 @@ nav a.on{color:#fff;font-weight:700;border-bottom:3px solid #ff5a4e}
 .list-head .n{background:#eaf1fe;color:var(--blue);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
 .list-head .upd{margin-left:auto;color:var(--muted);font-size:.86rem}
 .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:52px 1fr auto;gap:16px;box-shadow:0 2px 10px rgba(16,24,40,.04)}
-.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:#eaf1fe}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#eaf1fe}.icon svg{width:27px;height:27px}
 .card h2{margin:0 0 8px;font-size:1.08rem;line-height:1.45}
 .card h2 a{text-decoration:none}.card h2 a:hover{color:var(--blue)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
@@ -126,8 +126,13 @@ footer{color:var(--muted);font-size:.86rem;line-height:1.85;padding:10px 0 36px}
 let JOBS = [], curCat = "全部";
 const $ = id => document.getElementById(id);
 const CAT_STYLE = {
-  "选调":["🎓","#7a5af8"], "事业单位":["🏛️","#175cd3"], "教师":["📚","#027a48"],
-  "医疗":["➕","#d92d20"], "高校":["🏫","#dc6803"], "国企":["💼","#6941c6"], "银行":["🏦","#b54708"]
+  "选调":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 9.5 12 4.5l9.5 5L12 14.5z\"/><path d=\"M6.5 12v4.2c0 1.6 2.5 2.8 5.5 2.8s5.5-1.2 5.5-2.8V12\"/><path d=\"M21.5 9.5v5\"/></svg>","#7a5af8"],
+  "事业单位":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 21V4.5h13V21\"/><path d=\"M3 21h18\"/><path d=\"M9 8h1.8M13.2 8H15M9 11.5h1.8M13.2 11.5H15\"/><path d=\"M10.2 21v-3.2h3.6V21\"/></svg>","#175cd3"],
+  "教师":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6.2C10 4.7 7.2 4.2 4 4.2v13.6c3.2 0 6 .5 8 2 2-1.5 4.8-2 8-2V4.2c-3.2 0-6 .5-8 2z\"/><path d=\"M12 6.2v13.6\"/></svg>","#027a48"],
+  "医疗":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 2.6V11c0 4.6-3 7.7-7 9.5C8 18.7 5 15.6 5 11V5.6z\"/><path d=\"M12 8.2v6M9 11.2h6\"/></svg>","#d92d20"],
+  "高校":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.8 9.2 12 3.8l9.2 5.4z\"/><path d=\"M5 12.5V18M9.3 12.5V18M14.7 12.5V18M19 12.5V18\"/><path d=\"M3.5 21h17M4.5 18h15\"/></svg>","#dc6803"],
+  "国企":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7.5\" width=\"18\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5\"/><path d=\"M3 13h18M10.5 13v1.8h3V13\"/></svg>","#6941c6"],
+  "银行":["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M8 7.2l4 5.3 4-5.3M12 12.5v4.8M9.2 13.8h5.6M9.2 16h5.6\"/></svg>","#b54708"]
 };
 function daysLeft(d){const a=new Date();a.setHours(0,0,0,0);const b=new Date(d);b.setHours(0,0,0,0);return Math.round((b-a)/86400000);}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
@@ -138,11 +143,11 @@ function render(){
                  .sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
   $("count").textContent="共 "+rows.length+" 条 · 按截止从近到远";
   $("list").innerHTML = rows.length ? rows.map(j=>{
-    const d=daysLeft(j.deadline), [icon,color]=CAT_STYLE[j.cat]||["📌","#175cd3"];
+    const d=daysLeft(j.deadline), [icon,color]=CAT_STYLE[j.cat]||["<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 8v4.5M12 15.8v.2"/></svg>","#175cd3"];
     const cls=d<=3?"urgent-t":(d<=7?"soon-t":""), bcls=d<=3?"urgent-b":(d<=7?"soon-b":"");
     const due=d===0?"今天截止":`还剩 <b>${d}</b> 天`;
     return `<article class="card" style="border-left-color:${color}">
-      <div class="icon">${icon}</div>
+      <div class="icon" style="color:${color}">${icon}</div>
       <div>
         <h2><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h2>
         <div class="tags"><span class="tag">${esc(j.cat)}</span><span class="tag nature">${esc(j.nature)}</span><span class="tag gray">${esc(j.province)} · ${esc(j.city)}</span><span class="tag gray">${esc(j.count)}</span></div>
