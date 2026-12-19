@@ -3,27 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kregyu</title>
+<title>体制内招聘雷达 · kregyu</title>
+<meta name="description" content="公职、国企、事业单位招聘公告每日汇总：按报名截止排序，标清编制性质与报考对象，附官方原文链接。">
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d1117; color: #e6edf3; }
-  main { max-width: 640px; padding: 48px 24px; text-align: center; }
-  h1 { font-size: 3rem; margin: 0 0 12px; }
-  p { color: #9da7b3; line-height: 1.7; }
-  a { color: #58a6ff; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .links { margin-top: 28px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+:root{--bg:#f6f7f9;--card:#fff;--text:#17202b;--muted:#667085;--line:#e4e7ec;--accent:#175cd3;--red:#d92d20;--orange:#dc6803;--green:#027a48}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+header{background:#0b2a5b;color:#fff;padding:40px 20px 28px}
+.wrap{max-width:980px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2rem;letter-spacing:.02em}
+.sub{color:#c7d7f5;line-height:1.7;max-width:720px}
+.meta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.86rem}
+main{padding:22px 20px 48px}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:10px;z-index:5;box-shadow:0 4px 18px rgba(16,24,40,.06)}
+.controls input,.controls select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:.95rem;background:#fff}
+.controls input{flex:1;min-width:180px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--muted);font-size:.9rem;margin:16px 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:14px}
+.card h2{margin:0 0 8px;font-size:1.08rem;line-height:1.45}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.tag{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#eff4ff;color:var(--accent)}
+.tag.nature{background:#ecfdf3;color:var(--green)}
+.note{color:#344054;line-height:1.65;margin:0}
+.facts{color:var(--muted);font-size:.88rem;margin-top:9px;line-height:1.7}
+.due{text-align:center;min-width:104px;border-left:1px solid var(--line);padding-left:14px}
+.due .days{font-size:1.55rem;font-weight:700;line-height:1.15}
+.due .label{color:var(--muted);font-size:.82rem;margin-top:3px;line-height:1.5}
+.urgent{color:var(--red)}.soon{color:var(--orange)}
+a.btn{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;padding:8px 16px;border-radius:9px;font-size:.9rem}
+footer{color:var(--muted);font-size:.86rem;line-height:1.8;padding:8px 2px 30px}
+@media(max-width:640px){.card{grid-template-columns:1fr}.due{border-left:none;border-top:1px solid var(--line);padding:12px 0 0;text-align:left;display:flex;gap:12px;align-items:center}}
 </style>
 </head>
 <body>
-<main>
-  <h1>kregyu</h1>
-  <p>你好，我是 kregyu。这里是我的个人站点，托管在 GitHub Pages 上。</p>
-  <div class="links">
-    <a href="https://github.com/kregyu">GitHub</a>
-    <a href="https://github.com/kregyu/assistant">assistant</a>
-    <a href="https://github.com/kregyu/web-chat">web-chat</a>
-    <a href="https://github.com/kregyu/mcp">mcp</a>
-  </div>
-</main>
+<header><div class="wrap">
+<h1>体制内招聘雷达</h1>
+<div class="sub">公职、国企、事业单位、教师、医疗招聘公告汇总。只做一件事：按报名截止排序，标清编制性质和报考对象，让你每天花一分钟就知道什么快截止了。</div>
+<div class="meta"><span>样板期 · 2026年12月19日</span><span id="stat-total"></span><span id="stat-urgent"></span></div>
+</div></header>
+<main><div class="wrap">
+<div class="controls">
+  <input id="q" type="search" placeholder="搜索单位、城市、岗位…">
+  <select id="province"><option value="">全部省份</option></select>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<footer>
+<p>说明：本页为信息汇总样板，内容由公开公告整理摘要，报名条件、岗位表和时间以官方原文为准；点击“查看公告”核对后再报名。转载来源已在每条下方标注。</p>
+<p>由 <a href="https://github.com/kregyu">kregyu</a> 维护 · 托管于 GitHub Pages</p>
+</footer>
+</div></main>
+<script>
+const JOBS = [{"title": "安徽民航机场集团校园招聘", "cat": "国企", "province": "安徽", "city": "合肥", "count": "见岗位表", "nature": "国企", "audience": "应届毕业生", "deadline": "2026-12-20T23:59", "deadlineLabel": "12月20日", "exam": "—", "note": "本期最早截止，今天就得决定投不投。", "url": "https://www.upcv.tech/jianlixiezuo/11029.html", "source": "UP求职汇总"}, {"title": "重庆三峡银行总行社会招聘", "cat": "银行", "province": "重庆", "city": "重庆", "count": "4人", "nature": "市属国企", "audience": "社招", "deadline": "2026-12-20T23:59", "deadlineLabel": "12月20日", "exam": "—", "note": "信息科技部3岗 + 计划财务部采购管理岗，每人限投1岗。", "url": "http://feng.ifeng.com/c/8yRt86gId1i", "source": "凤凰网转载公告"}, {"title": "东莞市教育局公开招聘事业编制教师", "cat": "教师", "province": "广东", "city": "东莞", "count": "409人", "nature": "事业编制", "audience": "优秀毕业生", "deadline": "2026-12-21T16:00", "deadlineLabel": "12月21日 16:00", "exam": "笔试 12月26日", "note": "本期人数最多的一批，面向全国优秀毕业生。", "url": "https://www.gaoxiaojob.com/announcement/detail/452341.html", "source": "高校人才网"}, {"title": "海宁市教育系统公开招聘教师", "cat": "教师", "province": "浙江", "city": "嘉兴·海宁", "count": "88人", "nature": "事业编制", "audience": "2025–2027届本科及以上", "deadline": "2026-12-21T17:00", "deadlineLabel": "12月21日 17:00", "exam": "笔试 12月27日", "note": "往届两年内毕业生也可报。", "url": "https://career.hznu.edu.cn/news/view/aid/231072/tag/gkgx", "source": "杭师大就业网转载"}, {"title": "山西省定向选调优秀高校毕业生", "cat": "选调", "province": "山西", "city": "全省", "count": "见选调计划", "nature": "公务员", "audience": "特定高校2027届应届", "deadline": "2026-12-21T18:00", "deadlineLabel": "12月21日 18:00", "exam": "笔试 2027年1月10日", "note": "需学校审核推荐并上传盖章推荐表，别只填系统。", "url": "https://jyzx.chd.edu.cn/2026/1214/c5380a264134/page.htm", "source": "长安大学就业网"}, {"title": "河西学院附属张掖人民医院公开招聘", "cat": "医疗", "province": "甘肃", "city": "张掖", "count": "20人", "nature": "事业编制（差额拨款）", "audience": "社会招聘，38周岁以下", "deadline": "2026-12-22T08:00", "deadlineLabel": "12月22日 08:00", "exam": "笔试 12月29日", "note": "截止在早上8点，实际只剩两个晚上。", "url": "https://rsc.hxu.edu.cn/info/1231/5271.htm", "source": "河西学院人事处"}, {"title": "辽宁省应急管理厅直属事业单位公开招聘", "cat": "事业单位", "province": "辽宁", "city": "沈阳等地", "count": "见岗位表", "nature": "事业单位", "audience": "2026应届 + 社会人员", "deadline": "2026-12-23T12:00", "deadlineLabel": "12月23日 12:00", "exam": "笔试见准考证", "note": "笔试考应急管理基础知识 + 专业知识，缴费截止12月23日24:00。", "url": "http://yjgl.ln.gov.cn/yjgl/gwgg/2026121516165529273/index.shtml", "source": "辽宁省应急管理厅"}, {"title": "广州市荔湾区卫生健康系统事业单位招聘", "cat": "医疗", "province": "广东", "city": "广州", "count": "74人", "nature": "事业单位", "audience": "社会招聘", "deadline": "2026-12-23T17:00", "deadlineLabel": "12月23日 17:00", "exam": "笔试确认 12月26–27日", "note": "部分岗位免笔试；报完名别忘了笔试网上确认。", "url": "https://www.gaoxiaojob.com/announcement/detail/453194.html", "source": "高校人才网"}, {"title": "河南省定向选调应届优秀毕业生", "cat": "选调", "province": "河南", "city": "郑州及各市", "count": "430人", "nature": "公务员", "audience": "部分高校2027届硕士及以上", "deadline": "2026-12-23T18:00", "deadlineLabel": "12月23日 18:00", "exam": "笔试见准考证", "note": "省直106人 + 市直324人，每人可报2个志愿，不收报名费。", "url": "http://smxrcgz.com/648/2026/12/2344248.html", "source": "三门峡人才工作网转载"}, {"title": "金华浦江县教育系统招聘教师（第一批）", "cat": "教师", "province": "浙江", "city": "金华·浦江", "count": "55人", "nature": "事业编制", "audience": "2025–2027届应届", "deadline": "2026-12-24T17:00", "deadlineLabel": "12月24日 17:00", "exam": "笔试 2027年1月10日", "note": "在“浙里办”APP报名，不是普通网页。", "url": "https://career.hznu.edu.cn/news/view/aid/231115/tag/jszk", "source": "杭师大就业网转载"}, {"title": "射阳县卫健委直属事业单位招聘（第一批）", "cat": "医疗", "province": "江苏", "city": "盐城·射阳", "count": "16人", "nature": "事业编制", "audience": "社会招聘", "deadline": "2026-12-24T16:00", "deadlineLabel": "12月24日 16:00", "exam": "—", "note": "12月21日才开始报名，窗口只有4天。", "url": "https://m.fenbi.com/page/exam-information-detail/471176090251264", "source": "粉笔资讯"}, {"title": "嘉兴市康慈医院招聘高层次人才（第一批）", "cat": "医疗", "province": "浙江", "city": "嘉兴", "count": "14人", "nature": "事业编制报备员额制", "audience": "2027届及未就业往届", "deadline": "2026-12-24T17:00", "deadlineLabel": "12月24日 17:00", "exam": "—", "note": "三甲精神专科医院，8个岗位。", "url": "https://www.gaoxiaojob.com/announcement/detail/452578.html", "source": "高校人才网"}, {"title": "广东交通职业技术学院公开招聘", "cat": "高校", "province": "广东", "city": "广州", "count": "7人", "nature": "事业编制", "audience": "2026应届 + 社会人员", "deadline": "2026-12-25T23:59", "deadlineLabel": "12月25日 23:59", "exam": "笔试确认 12月26–27日", "note": "含辅导员、实训教师岗，辅导员需学生干部经历证明。", "url": "https://f.2eju.com/news/read/id/149580", "source": "知岗即报转载"}, {"title": "华中农业大学招聘事业编制辅导员", "cat": "高校", "province": "湖北", "city": "武汉", "count": "26人", "nature": "事业编制", "audience": "2027届，硕士/博士", "deadline": "2026-12-28T24:00", "deadlineLabel": "12月28日 24:00", "exam": "—", "note": "双一流高校，专业不限的硕士岗有16个名额。", "url": "https://www.gaoxiaojob.com/announcement/detail/452767.html", "source": "高校人才网"}, {"title": "河南投资集团校园招聘", "cat": "国企", "province": "河南", "city": "全国多地", "count": "149个岗位", "nature": "省属国企", "audience": "应届毕业生", "deadline": "2026-12-28T23:59", "deadlineLabel": "12月28日", "exam": "—", "note": "本期国企里岗位量最大，经济金融、建筑、信息计算等专业。", "url": "https://www.upcv.tech/jianlixiezuo/11029.html", "source": "UP求职汇总"}, {"title": "广东省气象部门公开招聘事业单位工作人员", "cat": "事业单位", "province": "广东", "city": "全省", "count": "33人", "nature": "事业单位", "audience": "2027应届 + 社会人员", "deadline": "2026-12-30T16:00", "deadlineLabel": "12月30日 16:00", "exam": "笔试确认 2027年1月4–5日", "note": "12月24日开始报名，县级岗位需服务5年。", "url": "https://zltg.gcsht.com/post/25858.html", "source": "广东招聘帮转载"}, {"title": "益阳职业技术学院公开招聘（第二批）", "cat": "高校", "province": "湖南", "city": "益阳", "count": "11人", "nature": "全额拨款事业编制", "audience": "社会招聘", "deadline": "2026-12-31T17:00", "deadlineLabel": "12月31日 17:00", "exam": "—", "note": "学历学位及资格证书须在12月31日前取得。", "url": "https://www.yyvtc.cn/info/1030/9606.htm", "source": "益阳职业技术学院"}, {"title": "上海黄金交易所 / 上海票据交易所校园招聘", "cat": "国企", "province": "上海", "city": "上海", "count": "见岗位表", "nature": "央企系统", "audience": "应届毕业生", "deadline": "2027-01-04T23:59", "deadlineLabel": "2027年1月4日", "exam": "—", "note": "金融基础设施机构，跨年批次里比较值得看的一组。", "url": "https://www.upcv.tech/jianlixiezuo/11029.html", "source": "UP求职汇总"}, {"title": "中证信息技术岗校园招聘", "cat": "国企", "province": "北京", "city": "北京", "count": "15个技术岗", "nature": "央企子公司", "audience": "计算机/电子信息/信息安全", "deadline": "2027-02-13T23:59", "deadlineLabel": "2027年2月13日", "exam": "—", "note": "技术岗最集中的央企子公司之一，截止晚但简历滚动筛选。", "url": "https://www.upcv.tech/jianlixiezuo/11029.html", "source": "UP求职汇总"}];
+const cats = ["全部", ...new Set(JOBS.map(j=>j.cat))];
+let curCat = "全部";
+const chipsEl = document.getElementById('chips');
+cats.forEach(c=>{
+  const b=document.createElement('button');b.className='chip'+(c===curCat?' on':'');b.textContent=c;
+  b.onclick=()=>{curCat=c;[...chipsEl.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render();};
+  chipsEl.appendChild(b);
+});
+const provEl=document.getElementById('province');
+[...new Set(JOBS.map(j=>j.province))].forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;provEl.appendChild(o);});
+document.getElementById('q').addEventListener('input',render);
+provEl.addEventListener('change',render);
+function daysLeft(d){const now=new Date();const end=new Date(d);return Math.ceil((end-now)/86400000);}
+document.getElementById('stat-total').textContent = '在招公告 ' + JOBS.length + ' 条';
+document.getElementById('stat-urgent').textContent = '3天内截止 ' + JOBS.filter(j=>daysLeft(j.deadline)<=3).length + ' 条';
+function render(){
+  const q=document.getElementById('q').value.trim();
+  const prov=provEl.value;
+  const rows=JOBS.filter(j=>(curCat==='全部'||j.cat===curCat)&&(!prov||j.province===prov)&&(!q||JSON.stringify(j).includes(q)))
+                 .sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  document.getElementById('count').textContent='共 '+rows.length+' 条，按报名截止从近到远';
+  document.getElementById('list').innerHTML=rows.map(j=>{
+    const d=daysLeft(j.deadline);
+    const cls=d<=3?'urgent':(d<=7?'soon':'');
+    const dueText=d<0?'已截止':(d===0?'今天截止':'还剩 '+d+' 天');
+    return `<article class="card"><div>
+      <h2>${j.title}</h2>
+      <div class="tags"><span class="tag">${j.cat}</span><span class="tag nature">${j.nature}</span><span class="tag">${j.province} · ${j.city}</span><span class="tag">${j.count}</span></div>
+      <p class="note">${j.note}</p>
+      <div class="facts">报考对象：${j.audience}<br>考试：${j.exam}　·　来源：${j.source}</div>
+      <a class="btn" href="${j.url}" target="_blank" rel="noopener">查看公告</a>
+    </div><div class="due"><div class="days ${cls}">${dueText}</div><div class="label">报名截止<br>${j.deadlineLabel}</div></div></article>`;
+  }).join('') || '<p class="count">没有符合条件的公告。</p>';
+}
+render();
+</script>
 </body>
 </html>
