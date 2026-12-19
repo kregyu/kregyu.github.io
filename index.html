@@ -143,7 +143,7 @@ function render(){
                  .sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
   $("count").textContent="共 "+rows.length+" 条 · 按截止从近到远";
   $("list").innerHTML = rows.length ? rows.map(j=>{
-    const d=daysLeft(j.deadline), [icon,color]=CAT_STYLE[j.cat]||["<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 8v4.5M12 15.8v.2"/></svg>","#175cd3"];
+    const d=daysLeft(j.deadline), [icon,color]=CAT_STYLE[j.cat]||["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 8v4.5M12 15.8v.2\"/></svg>","#175cd3"];
     const cls=d<=3?"urgent-t":(d<=7?"soon-t":""), bcls=d<=3?"urgent-b":(d<=7?"soon-b":"");
     const due=d===0?"今天截止":`还剩 <b>${d}</b> 天`;
     return `<article class="card" style="border-left-color:${color}">
