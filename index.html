@@ -71,7 +71,7 @@ const provEl=document.getElementById('province');
 [...new Set(JOBS.map(j=>j.province))].forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;provEl.appendChild(o);});
 document.getElementById('q').addEventListener('input',render);
 provEl.addEventListener('change',render);
-function daysLeft(d){const now=new Date();const end=new Date(d);return Math.ceil((end-now)/86400000);}
+function daysLeft(d){const a=new Date();a.setHours(0,0,0,0);const b=new Date(d);b.setHours(0,0,0,0);return Math.round((b-a)/86400000);}
 document.getElementById('stat-total').textContent = '在招公告 ' + JOBS.length + ' 条';
 document.getElementById('stat-urgent').textContent = '3天内截止 ' + JOBS.filter(j=>daysLeft(j.deadline)<=3).length + ' 条';
 function render(){
