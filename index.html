@@ -175,9 +175,11 @@ fetch("jobs.json").then(r=>r.json()).then(data=>{
     b.onclick=()=>{curCat=c;[...$("chips").children].forEach(x=>x.classList.toggle("on",x===b));render();};
     $("chips").appendChild(b);
   });
+  const ALL_PROVINCES=["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆"];
+  const provCount={};JOBS.forEach(j=>provCount[j.province]=(provCount[j.province]||0)+1);
   const provs=[...new Set(JOBS.map(j=>j.province))];
-  provs.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("province").appendChild(o);});
-  provs.slice(0,12).forEach(p=>{
+  ALL_PROVINCES.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p+(provCount[p]?"（"+provCount[p]+"）":"");$("province").appendChild(o);});
+  provs.sort((a,b)=>provCount[b]-provCount[a]).slice(0,12).forEach(p=>{
     const b=document.createElement("button");b.textContent=p;
     b.onclick=()=>{$("province").value=p;render();window.scrollTo({top:0,behavior:"smooth"});};
     $("regions").appendChild(b);
