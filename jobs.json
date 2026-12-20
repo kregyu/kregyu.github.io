@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "jobs": [
   {
    "title": "安徽民航机场集团校园招聘",
@@ -122,6 +122,21 @@
    "source": "高校人才网"
   },
   {
+   "title": "广州市荔湾区教育局公开招聘第二批事业编制教师",
+   "cat": "教师",
+   "province": "广东",
+   "city": "广州",
+   "count": "182人",
+   "nature": "事业编制",
+   "audience": "2027年毕业生",
+   "deadline": "2026-12-23T17:00",
+   "deadlineLabel": "12月23日 17:00",
+   "exam": "笔试另行通知",
+   "note": "含国优计划、广东生源公费师范生，12月17日起报名。",
+   "url": "https://he.zhaojiao.net/zhaojiao/show-196666.html",
+   "source": "招教网转载（荔湾区教育局）"
+  },
+  {
    "title": "河南省定向选调应届优秀毕业生",
    "cat": "选调",
    "province": "河南",
@@ -135,21 +150,6 @@
    "note": "省直106人 + 市直324人，每人可报2个志愿，不收报名费。",
    "url": "http://smxrcgz.com/648/2026/12/2344248.html",
    "source": "三门峡人才工作网转载"
-  },
-  {
-   "title": "金华浦江县教育系统招聘教师（第一批）",
-   "cat": "教师",
-   "province": "浙江",
-   "city": "金华·浦江",
-   "count": "55人",
-   "nature": "事业编制",
-   "audience": "2025–2027届应届",
-   "deadline": "2026-12-24T17:00",
-   "deadlineLabel": "12月24日 17:00",
-   "exam": "笔试 2027年1月10日",
-   "note": "在“浙里办”APP报名，不是普通网页。",
-   "url": "https://career.hznu.edu.cn/news/view/aid/231115/tag/jszk",
-   "source": "杭师大就业网转载"
   },
   {
    "title": "射阳县卫健委直属事业单位招聘（第一批）",
@@ -167,6 +167,21 @@
    "source": "粉笔资讯"
   },
   {
+   "title": "金华浦江县教育系统招聘教师（第一批）",
+   "cat": "教师",
+   "province": "浙江",
+   "city": "金华·浦江",
+   "count": "55人",
+   "nature": "事业编制",
+   "audience": "2025–2027届应届",
+   "deadline": "2026-12-24T17:00",
+   "deadlineLabel": "12月24日 17:00",
+   "exam": "笔试 2027年1月10日",
+   "note": "在“浙里办”APP报名，不是普通网页。",
+   "url": "https://career.hznu.edu.cn/news/view/aid/231115/tag/jszk",
+   "source": "杭师大就业网转载"
+  },
+  {
    "title": "嘉兴市康慈医院招聘高层次人才（第一批）",
    "cat": "医疗",
    "province": "浙江",
@@ -180,6 +195,36 @@
    "note": "三甲精神专科医院，8个岗位。",
    "url": "https://www.gaoxiaojob.com/announcement/detail/452578.html",
    "source": "高校人才网"
+  },
+  {
+   "title": "内蒙古交通集团公开招聘",
+   "cat": "国企",
+   "province": "内蒙古",
+   "city": "见岗位表",
+   "count": "110个岗位",
+   "nature": "国有企业",
+   "audience": "应届毕业生及社会人员",
+   "deadline": "2026-12-24T23:59",
+   "deadlineLabel": "12月24日",
+   "exam": "—",
+   "note": "12月18日起报名，岗位分配至所属单位。",
+   "url": "https://finance.sina.com.cn/wm/2026-12-18/doc-inkeqcvf6021163.shtml",
+   "source": "新浪财经转载"
+  },
+  {
+   "title": "江门市蓬江区教育系统急需紧缺人才招聘",
+   "cat": "教师",
+   "province": "广东",
+   "city": "江门",
+   "count": "23人",
+   "nature": "中小学事业编制",
+   "audience": "普通高校毕业生（含2027届）",
+   "deadline": "2026-12-25T16:00",
+   "deadlineLabel": "12月25日 16:00",
+   "exam": "直接业务考核",
+   "note": "12月21日起报名，不笔试、直接考核。",
+   "url": "https://www.pjq.gov.cn/zwgk/rsxx/zlxx/content/post_3602676.html",
+   "source": "江门市蓬江区人民政府网"
   },
   {
    "title": "广东交通职业技术学院公开招聘",
@@ -197,19 +242,34 @@
    "source": "知岗即报转载"
   },
   {
-   "title": "华中农业大学招聘事业编制辅导员",
+   "title": "南通市教育局直属学校招聘教育人才",
+   "cat": "教师",
+   "province": "江苏",
+   "city": "南通",
+   "count": "385人",
+   "nature": "公办学校事业编制",
+   "audience": "2027届本科及以上应届毕业生",
+   "deadline": "2026-12-26T16:00",
+   "deadlineLabel": "12月26日 16:00",
+   "exam": "笔试 2027年1月16日",
+   "note": "本期新增人数最多，12月22日起报名。",
+   "url": "https://jyj.nantong.gov.cn/ntsjyj/gggs/content/b34dafbc-bf03-4a4a-9d08-d846f7404aa0.html",
+   "source": "南通市教育局"
+  },
+  {
+   "title": "南京工业职业技术大学公开招聘专职辅导员",
    "cat": "高校",
-   "province": "湖北",
-   "city": "武汉",
-   "count": "26人",
+   "province": "江苏",
+   "city": "南京",
+   "count": "见岗位表",
    "nature": "事业编制",
-   "audience": "2027届，硕士/博士",
-   "deadline": "2026-12-28T24:00",
-   "deadlineLabel": "12月28日 24:00",
-   "exam": "—",
-   "note": "双一流高校，专业不限的硕士岗有16个名额。",
-   "url": "https://www.gaoxiaojob.com/announcement/detail/452767.html",
-   "source": "高校人才网"
+   "audience": "硕士及以上、中共党员（含预备党员）",
+   "deadline": "2026-12-28T16:00",
+   "deadlineLabel": "12月28日 16:00",
+   "exam": "笔试暂定 2027年1月9日",
+   "note": "需主要学生干部或辅导员等经历，12月22日起报名。",
+   "url": "https://www.5rc.com/zhaokao/642626/",
+   "source": "王才网转载（南京工业职业技术大学）"
   },
   {
    "title": "河南投资集团校园招聘",
@@ -227,6 +287,51 @@
    "source": "UP求职汇总"
   },
   {
+   "title": "华中农业大学招聘事业编制辅导员",
+   "cat": "高校",
+   "province": "湖北",
+   "city": "武汉",
+   "count": "26人",
+   "nature": "事业编制",
+   "audience": "2027届，硕士/博士",
+   "deadline": "2026-12-28T24:00",
+   "deadlineLabel": "12月28日 24:00",
+   "exam": "—",
+   "note": "双一流高校，专业不限的硕士岗有16个名额。",
+   "url": "https://www.gaoxiaojob.com/announcement/detail/452767.html",
+   "source": "高校人才网"
+  },
+  {
+   "title": "华南理工大学事业编制专职辅导员招聘",
+   "cat": "高校",
+   "province": "广东",
+   "city": "广州",
+   "count": "30人",
+   "nature": "事业编制",
+   "audience": "2027年应届硕士、博士毕业生",
+   "deadline": "2026-12-29T17:00",
+   "deadlineLabel": "12月29日 17:00",
+   "exam": "笔试另行通知",
+   "note": "双一流高校，北京、上海、广州设考点，12月23日起报名。",
+   "url": "https://www.5rc.com/zhaokao/642674/",
+   "source": "王才网转载（华南理工大学）"
+  },
+  {
+   "title": "柳州职业技术大学公开招聘（第一批）",
+   "cat": "高校",
+   "province": "广西",
+   "city": "柳州",
+   "count": "20人",
+   "nature": "教职人员控制数",
+   "audience": "见岗位表",
+   "deadline": "2026-12-29T23:59",
+   "deadlineLabel": "12月29日",
+   "exam": "直接面试",
+   "note": "专任教师、辅导员等岗位，12月21日起报名。",
+   "url": "http://deyu.asia/articles/848/",
+   "source": "德宇教育转载（柳州市人社局）"
+  },
+  {
    "title": "广东省气象部门公开招聘事业单位工作人员",
    "cat": "事业单位",
    "province": "广东",
@@ -240,6 +345,36 @@
    "note": "12月24日开始报名，县级岗位需服务5年。",
    "url": "https://zltg.gcsht.com/post/25858.html",
    "source": "广东招聘帮转载"
+  },
+  {
+   "title": "惠东县医疗卫生事业单位公开招聘",
+   "cat": "医疗",
+   "province": "广东",
+   "city": "惠州·惠东",
+   "count": "108人",
+   "nature": "事业编制",
+   "audience": "面向社会，应往届均可",
+   "deadline": "2026-12-30T17:00",
+   "deadlineLabel": "12月30日 17:00",
+   "exam": "笔试见准考证",
+   "note": "县域医共体批量招聘，12月24日起报名，需服务满5年。",
+   "url": "https://www.5rc.com/zhaokao/642635/",
+   "source": "王才网转载（惠东县卫健局）"
+  },
+  {
+   "title": "罗田县教育系统公开招聘教师",
+   "cat": "教师",
+   "province": "湖北",
+   "city": "黄冈·罗田",
+   "count": "49人",
+   "nature": "事业单位",
+   "audience": "硕士研究生及以上",
+   "deadline": "2026-12-30T17:00",
+   "deadlineLabel": "12月30日 17:00",
+   "exam": "笔试 2027年1月9日",
+   "note": "面向普通高校硕士及以上，线上报名已开始。",
+   "url": "https://www.luotian.gov.cn/zwgk/public/6636850/1839708.html",
+   "source": "罗田县人民政府网"
   },
   {
    "title": "益阳职业技术学院公开招聘（第二批）",
@@ -257,6 +392,51 @@
    "source": "益阳职业技术学院"
   },
   {
+   "title": "全国社会保障基金理事会公开招聘",
+   "cat": "事业单位",
+   "province": "北京",
+   "city": "北京",
+   "count": "17人",
+   "nature": "财政部管理事业单位",
+   "audience": "2027应届、留学回国及社会人员",
+   "deadline": "2026-12-31T17:00",
+   "deadlineLabel": "12月31日 17:00",
+   "exam": "笔试暂定 2027年1月",
+   "note": "国家级事业单位，北京生源/户口有相应要求，见公告。",
+   "url": "https://www.5rc.com/zhaokao/642693/",
+   "source": "王才网转载（社保基金理事会）"
+  },
+  {
+   "title": "南华大学附属南华医院公开招聘",
+   "cat": "医疗",
+   "province": "湖南",
+   "city": "衡阳",
+   "count": "54人",
+   "nature": "事业编制",
+   "audience": "面向社会",
+   "deadline": "2026-12-31T23:59",
+   "deadlineLabel": "12月31日",
+   "exam": "直接考核（面谈）",
+   "note": "随到随招、招满即止，别等截止日。",
+   "url": "https://rst.hunan.gov.cn/rst/xxgk/zpzl/sydwzp/202612/t20261215_34126965.html",
+   "source": "湖南省人社厅"
+  },
+  {
+   "title": "佛山农商银行校园招聘管理培训生",
+   "cat": "银行",
+   "province": "广东",
+   "city": "佛山",
+   "count": "见岗位表",
+   "nature": "银行校招",
+   "audience": "应届硕士及以上或重点高校本科",
+   "deadline": "2026-12-31T23:59",
+   "deadlineLabel": "12月31日",
+   "exam": "—",
+   "note": "管理培训生岗，法律、金融、财会、金融科技等专业为主。",
+   "url": "https://www.gaoxiaojob.com/announcement/detail/452841.html",
+   "source": "高校人才网"
+  },
+  {
    "title": "上海黄金交易所 / 上海票据交易所校园招聘",
    "cat": "国企",
    "province": "上海",
@@ -270,6 +450,36 @@
    "note": "金融基础设施机构，跨年批次里比较值得看的一组。",
    "url": "https://www.upcv.tech/jianlixiezuo/11029.html",
    "source": "UP求职汇总"
+  },
+  {
+   "title": "河南省基础教育课程与教学发展中心公开招聘",
+   "cat": "事业单位",
+   "province": "河南",
+   "city": "郑州",
+   "count": "11人",
+   "nature": "省教育厅直属事业单位",
+   "audience": "高级职称、6年以上教学经历的教师或教研员",
+   "deadline": "2027-01-08T17:30",
+   "deadlineLabel": "2027年1月8日 17:30",
+   "exam": "笔试+面试",
+   "note": "学科教研员岗，12月21日起报名。",
+   "url": "https://www.5rc.com/zhaokao/642621/",
+   "source": "王才网转载（河南省基础教育课程与教学发展中心）"
+  },
+  {
+   "title": "四川省妇幼保健院招聘",
+   "cat": "医疗",
+   "province": "四川",
+   "city": "成都",
+   "count": "93人",
+   "nature": "见岗位表",
+   "audience": "2027届应届及社会人员",
+   "deadline": "2027-01-10T23:59",
+   "deadlineLabel": "2027年1月10日",
+   "exam": "笔试、面试另行通知",
+   "note": "省卫健委直属三甲妇幼保健院，编制性质见岗位表。",
+   "url": "https://www.upjianli.com/xiaozhao/cmxu6xelp000xm9n8jlc634bv.html",
+   "source": "UP求职转载（四川省妇幼保健院）"
   },
   {
    "title": "中证信息技术岗校园招聘",
