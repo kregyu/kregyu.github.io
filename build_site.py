@@ -14,6 +14,8 @@ PROVINCES = [("北京","beijing"),("天津","tianjin"),("河北","hebei"),("山�
 ("西藏","xizang"),("陕西","shaanxi"),("甘肃","gansu"),("青海","qinghai"),("宁夏","ningxia"),("新疆","xinjiang")]
 CATS = [("选调","xuandiao"),("事业单位","shiye"),("教师","jiaoshi"),("医疗","yiliao"),
 ("高校","gaoxiao"),("国企","guoqi"),("银行","yinhang")]
+CAT_SEO = {"选调":"选调生报名","事业单位":"事业单位公开招聘","教师":"教师编制招聘",
+"医疗":"医院事业编制招聘","高校":"高校辅导员教师招聘","国企":"国企央企校园招聘","银行":"银行校园招聘"}
 
 def esc(s): return html.escape(str(s), quote=True)
 
@@ -31,7 +33,7 @@ def card(j):
 PAGE = '''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} · 上岸雷达</title>
+<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <style>
@@ -55,7 +57,7 @@ footer{{color:#667085;font-size:.86rem;line-height:1.85}}
 </style><script data-goatcounter="https://shanganleida.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <header class="topbar"><a href="../">上岸雷达</a></header>
 <main class="wrap">
-<h1>{title}</h1>
+<h1>{h1}</h1>
 <p class="sub">{desc}更新于 {updated}，共 <span id="count">{n}</span> 条，按报名截止从近到远。</p>
 {cards}
 <p class="links">{links}</p>
@@ -78,6 +80,7 @@ def main():
                    if datetime.datetime.fromisoformat(j["deadline"]).replace(tzinfo=ZoneInfo("Asia/Shanghai")) > now],
                   key=lambda j: j["deadline"])
     updated = data.get("updated", today)
+    seo_year = now.year + 1 if now.month >= 11 else now.year
 
     # 1) Pre-render cards into index.html between markers
     index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -98,6 +101,11 @@ def main():
         index = re.sub(r"<!--EXPIRY-->.*?<!--/EXPIRY-->", expiry, index, flags=re.S)
     else:
         index = index.replace("</body>", expiry + "</body>")
+    # Keep the homepage long-tail title year current (Nov+ searches next year)
+    index = re.sub(r"\d{4}年事业单位国企招聘公告汇总报名截止时间",
+                   f"{seo_year}年事业单位国企招聘公告汇总报名截止时间", index)
+    index = re.sub(r"\d{4}年(全国)?公务员、事业单位",
+                   lambda m: f"{seo_year}年{m.group(1) or ''}公务员、事业单位", index)
     (ROOT / "index.html").write_text(index, encoding="utf-8")
 
     # 2) Province + category pages
@@ -106,7 +114,9 @@ def main():
     cat_links = " ".join(f'<a href="../c/{slug}.html">{name}招聘</a>' for name, slug in CATS)
     for name, slug in PROVINCES:
         rows = [j for j in jobs if j["province"] == name]
-        page = PAGE.format(title=f"{name}公职国企招聘公告", desc=f"{name}公务员、事业单位、国企、教师、医疗招聘公告每日汇总，按报名截止排序。",
+        page = PAGE.format(title=f"{seo_year}年{name}事业单位国企招聘报名截止时间汇总 · 上岸雷达",
+                           h1=f"{name}公职国企招聘公告",
+                           desc=f"{seo_year}年{name}最新公务员、事业单位、国企、教师、医疗招聘公告每日更新汇总，标清编制性质、报考对象与报名截止时间，按截止从近到远排序，附公告原文链接。",
                            url=f"{BASE}/p/{slug}.html", updated=updated, n=len(rows),
                            cards="\n".join(card(j) for j in rows) or "<p>暂无在招公告，明天更新后再来看看。</p>",
                            links=prov_links + "<br>" + cat_links)
@@ -115,7 +125,9 @@ def main():
         urls.append(f"/p/{slug}.html")
     for name, slug in CATS:
         rows = [j for j in jobs if j["cat"] == name]
-        page = PAGE.format(title=f"{name}招聘公告汇总", desc=f"全国{name}招聘公告每日汇总，标清编制性质与报名截止。",
+        page = PAGE.format(title=f"{seo_year}年{CAT_SEO[name]}公告汇总报名截止时间 · 上岸雷达",
+                           h1=f"{name}招聘公告汇总",
+                           desc=f"{seo_year}年全国{CAT_SEO[name]}最新公告每日更新汇总，标清编制性质、招聘人数、报考对象与报名截止时间，按截止从近到远排序，附公告原文链接。",
                            url=f"{BASE}/c/{slug}.html", updated=updated, n=len(rows),
                            cards="\n".join(card(j) for j in rows) or "<p>暂无在招公告，明天更新后再来看看。</p>",
                            links=cat_links + "<br>" + prov_links)
