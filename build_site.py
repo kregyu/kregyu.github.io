@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pre-render announcement cards into index.html and generate province/category
 static pages + sitemap.xml from jobs.json. Run after every data update.
-GitHub Actions runs this automatically when jobs.json changes."""
+Cards carry their deadline so browsers hide them at view time once it passes, even if a publish is delayed."""
 import json, html, pathlib, datetime, re
 
 ROOT = pathlib.Path(__file__).parent
@@ -18,7 +18,7 @@ CATS = [("选调","xuandiao"),("事业单位","shiye"),("教师","jiaoshi"),("�
 def esc(s): return html.escape(str(s), quote=True)
 
 def card(j):
-    return f'''<article class="card">
+    return f'''<article class="card" data-deadline="{esc(j['deadline'])}+08:00">
 <div></div><div>
 <h2><a href="{esc(j['url'])}" target="_blank" rel="noopener">{esc(j['title'])}</a></h2>
 <div class="tags"><span class="tag">{esc(j['cat'])}</span><span class="tag nature">{esc(j['nature'])}</span><span class="tag gray">{esc(j['province'])} · {esc(j['city'])}</span><span class="tag gray">{esc(j['count'])}</span></div>
@@ -56,17 +56,27 @@ footer{{color:#667085;font-size:.86rem;line-height:1.85}}
 <header class="topbar"><a href="../">上岸雷达</a></header>
 <main class="wrap">
 <h1>{title}</h1>
-<p class="sub">{desc}更新于 {updated}，共 {n} 条，按报名截止从近到远。</p>
+<p class="sub">{desc}更新于 {updated}，共 <span id="count">{n}</span> 条，按报名截止从近到远。</p>
 {cards}
 <p class="links">{links}</p>
 <footer>本站为公开公告的信息汇总与摘要，报名条件与时间以官方原文为准。由 <a href="https://github.com/kregyu">kregyu</a> 维护。</footer>
-</main></body></html>
+</main>
+<script>
+(function(){{var now=Date.now(),left=0;document.querySelectorAll("[data-deadline]").forEach(function(el){{if(new Date(el.dataset.deadline).getTime()<=now){{el.remove();}}else{{left++;}}}});var c=document.getElementById("count");if(c)c.textContent=left;}})();
+</script>
+</body></html>
 '''
 
 def main():
     data = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
-    today = datetime.date.today().isoformat()
-    jobs = sorted([j for j in data["jobs"] if j["deadline"][:10] >= today], key=lambda j: j["deadline"])
+    # Deadlines are Asia/Shanghai; the Actions runner clock is UTC, so
+    # pin "today" to Shanghai or the nightly rebuild lags a day.
+    from zoneinfo import ZoneInfo
+    now = datetime.datetime.now(ZoneInfo("Asia/Shanghai"))
+    today = now.date().isoformat()
+    jobs = sorted([j for j in data["jobs"]
+                   if datetime.datetime.fromisoformat(j["deadline"]).replace(tzinfo=ZoneInfo("Asia/Shanghai")) > now],
+                  key=lambda j: j["deadline"])
     updated = data.get("updated", today)
 
     # 1) Pre-render cards into index.html between markers
@@ -78,6 +88,16 @@ def main():
     else:
         index = index.replace('<div id="list"><div class="empty">正在加载公告…</div></div>',
                               f'<div id="list">{block}</div>')
+    index = index.replace("data.jobs.filter(j=>daysLeft(j.deadline)>=0)",
+                          "data.jobs.filter(j=>new Date(j.deadline+'+08:00')>new Date())")
+    index = index.replace('<article class="card" style=', '<article class="card" data-deadline="${j.deadline}+08:00" style=')
+    expiry = ("<!--EXPIRY--><script>(function(){var now=Date.now();"
+              "document.querySelectorAll('[data-deadline]').forEach(function(el){"
+              "if(new Date(el.dataset.deadline).getTime()<=now)el.remove();});})();</script><!--/EXPIRY-->")
+    if "<!--EXPIRY-->" in index:
+        index = re.sub(r"<!--EXPIRY-->.*?<!--/EXPIRY-->", expiry, index, flags=re.S)
+    else:
+        index = index.replace("</body>", expiry + "</body>")
     (ROOT / "index.html").write_text(index, encoding="utf-8")
 
     # 2) Province + category pages
