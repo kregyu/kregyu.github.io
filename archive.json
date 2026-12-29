@@ -1,6 +1,51 @@
 {
  "jobs": [
   {
+   "title": "河南投资集团校园招聘",
+   "cat": "国企",
+   "province": "河南",
+   "city": "见岗位表",
+   "count": "见岗位表",
+   "nature": "省属国企",
+   "audience": "2027届毕业生（含2026年未就业）",
+   "deadline": "2026-12-28T23:59",
+   "deadlineLabel": "12月28日",
+   "exam": "—",
+   "note": "省管重要骨干企业，综合能源、物流、环保等9个板块岗位，详情见招聘官网岗位表。",
+   "url": "https://hnic.hotjob.cn",
+   "source": "河南投资集团招聘官网"
+  },
+  {
+   "title": "华中农业大学招聘事业编制辅导员",
+   "cat": "高校",
+   "province": "湖北",
+   "city": "武汉",
+   "count": "26人",
+   "nature": "事业编制",
+   "audience": "2027届，硕士/博士",
+   "deadline": "2026-12-28T23:59",
+   "deadlineLabel": "12月28日 23:59",
+   "exam": "—",
+   "note": "双一流高校，专业不限的硕士岗有16个名额。",
+   "url": "https://www.gaoxiaojob.com/announcement/detail/452767.html",
+   "source": "高校人才网"
+  },
+  {
+   "title": "南京工业职业技术大学公开招聘专职辅导员",
+   "cat": "高校",
+   "province": "江苏",
+   "city": "南京",
+   "count": "见岗位表",
+   "nature": "事业编制",
+   "audience": "硕士及以上、中共党员（含预备党员）",
+   "deadline": "2026-12-28T16:00",
+   "deadlineLabel": "12月28日 16:00",
+   "exam": "笔试暂定 2027年1月9日",
+   "note": "需主要学生干部或辅导员等经历，12月22日起报名。",
+   "url": "https://www.5rc.com/zhaokao/642626/",
+   "source": "王才网转载（南京工业职业技术大学）"
+  },
+  {
    "title": "温州市龙湾区卫生健康系统公开招聘优秀毕业生",
    "cat": "医疗",
    "province": "浙江",
